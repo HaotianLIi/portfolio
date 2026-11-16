@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="What Haotian (Franky) Li learned in CST3106 Internet Architecture and Web Development, beyond the Yatzy game.">
+  <title>Skills — Franky</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header solid">
+    <div class="container">
+      <a href="index.html" class="wordmark">Franky</a>
+      <nav aria-label="Main">
+        <ul class="nav-list caps">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="projects.html">Work</a></li>
+          <li><a href="yatzy.html">Yatzy</a></li>
+          <li><a href="skills.html" aria-current="page">Skills</a></li>
+          <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="hero-plane" aria-hidden="true"></div>
+      <div class="container">
+        <h1>Skills</h1>
+        <p>What I learned in CST3106 Internet Architecture and Web Development, including the parts that didn't go into the Yatzy game.</p>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>The path so far</h2>
+        <p class="lead">Each piece of course work built on the one before it.</p>
+
+        <ol class="steps">
+          <li><strong>Git and GitHub</strong>Branches, pull requests, merge conflicts and rebasing.</li>
+          <li><strong>HTML and CSS</strong>A design system written in Markdown, then this portfolio built from it.</li>
+          <li><strong>JavaScript and the DOM</strong>Yatzy assignment 1: a full game in the browser.</li>
+          <li><strong>Node.js and Express</strong>A lab that moved just the dice roll to a server.</li>
+          <li><strong>REST API</strong>Yatzy assignment 2: the whole game on the server.</li>
+          <li><strong>Documentation</strong>This update: the <a href="yatzy.html">Yatzy write-up</a> and this page.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>Core web technologies</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt><span class="caps tag">Used on this site</span>Semantic HTML</dt>
+            <dd>Pages are built from <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code> and <code>footer</code> instead of only <code>div</code>.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used on this site</span>CSS layout</dt>
+            <dd>The box model, positioning, Flexbox for one row of things and Grid for rows and columns.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used on this site</span>CSS variables</dt>
+            <dd>The colour palette, fonts, type sizes and spacing are variables in <code>:root</code>, so every page uses the same values.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used on this site</span>Media queries</dt>
+            <dd>One layout that changes at 900px and 640px instead of a separate phone site.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Yatzy</span>JavaScript</dt>
+            <dd>Classes, arrow functions, array methods, the DOM, events, JSON and async/await.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>CSS animation</dt>
+            <dd><code>@keyframes</code> and the animation properties, plus JavaScript timers for a rolling-dice effect.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>Frameworks and libraries</h2>
+        <p class="lead">I didn't use these in Yatzy or on this site, because both are small. Knowing what they do tells me when to reach for them.</p>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>Bootstrap</dt>
+            <dd>Ready-made components and a 12-column responsive grid.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>Tailwind CSS</dt>
+            <dd>Utility-first: small single-purpose classes written in the HTML instead of custom class names.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>Sass</dt>
+            <dd>CSS with variables and nesting. It is compiled to normal CSS before the browser reads it.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>jQuery</dt>
+            <dd>Shorter code for selectors, events, effects and AJAX. Yatzy uses the built-in DOM methods and fetch instead.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>How the internet works</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>TCP/IP</dt>
+            <dd>Data travels in packets. IP addresses get them to the right machine, and TCP puts them back in order.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>URLs and DNS</dt>
+            <dd>A URL has a protocol, a host, a path and a query. DNS turns the host name into an IP address.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Yatzy</span>HTTP</dt>
+            <dd>A request has a method and a URL. A response has a status code and a body. My Yatzy API answers 200, 201 and 400.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Yatzy</span>REST</dt>
+            <dd>Endpoints are named after resources, and the HTTP method and status code say what happened.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Yatzy</span>Front end and back end</dt>
+            <dd>The browser asks and the server answers. Only the server knows the real game state.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>AJAX and Postman</dt>
+            <dd>Updating part of a page without reloading it, and testing an API by sending requests without a page at all.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>Standards and best practices</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt><span class="caps tag">Used on this site</span>WCAG colour contrast</dt>
+            <dd>I checked every text and background pair with the WebAIM contrast checker. They are all at least 4.5 to 1.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used on this site</span>ARIA</dt>
+            <dd>Semantic HTML first, ARIA only where it adds something: <code>aria-current</code> on the active nav link and <code>aria-hidden</code> on decoration.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used on this site</span>Skip link and focus</dt>
+            <dd>"Skip to content" is the first Tab stop on every page, and the focused element has a visible outline.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Yatzy</span>Designing for different platforms</dt>
+            <dd>The game works with a mouse on a laptop and a finger on a phone, with no sideways scrolling.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>Browser differences</dt>
+            <dd>Browsers have different default styles and support. A CSS reset, vendor prefixes and caniuse.com deal with that.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Yatzy</span>MVC</dt>
+            <dd>Keeping data and rules, the interface, and the code between them apart. It is why Yatzy could move to a server.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>Tools</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt><span class="caps tag">Used everywhere</span>Git and GitHub</dt>
+            <dd>One repository per project, with work done on a branch and merged through a pull request.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used everywhere</span>Markdown</dt>
+            <dd>The design system and every README are Markdown, so they read well on GitHub.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Yatzy</span>npm</dt>
+            <dd><code>package.json</code> lists the dependencies, so anyone can run the game with <code>npm install</code> and <code>npm start</code>.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used everywhere</span>Browser dev tools</dt>
+            <dd>The console, breakpoints in the Sources panel and the device toolbar for phone widths.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="contact-line">Email is the best way to reach me.</p>
+        <a class="contact-email" href="mailto:frankyhaotian@gmail.com">frankyhaotian@gmail.com</a>
+        <ul class="socials caps">
+          <li><a href="https://github.com/HaotianLIi">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/haotian-li">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="index.html" class="wordmark">Franky</a>
+      <p>&copy; 2026 Haotian Li</p>
+    </div>
+  </footer>
+
+</body>
+</html>
