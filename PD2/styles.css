@@ -1,6 +1,6 @@
 /* =========================================================
-   Franky — Haotian Li portfolio design system (v3)
-   CST3106 Lab 04
+   Franky — Haotian Li portfolio design system (v4)
+   CST3106 Project Deliverable 2
    Dark full-bleed hero, light geometric sections
    ========================================================= */
 
@@ -23,6 +23,7 @@
   --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
   --font-body: "Manrope", "Segoe UI", Arial, sans-serif;
   --font-hand: "Caveat", "Segoe Print", cursive;  /* handwritten notes only */
+  --font-code: ui-monospace, Consolas, "Courier New", monospace;
 
   --t-12: 0.75rem;
   --t-14: 0.875rem;
@@ -155,7 +156,7 @@ a { color: var(--cobalt); font-weight: 600; text-underline-offset: 4px; }
   object-fit: cover;
   clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
 }
-/* Lime offset frame behind the panel */
+/* Cyan offset frame behind the panel */
 .hero-franky::before {
   content: "";
   position: absolute;
@@ -319,7 +320,7 @@ a { color: var(--cobalt); font-weight: 600; text-underline-offset: 4px; }
   min-width: 55%;
 }
 .project.flip .project-title { left: auto; right: 8%; }
-.project-title h3 { font-size: var(--t-36); letter-spacing: 0.06em; }
+.project-title h2, .project-title h3 { font-size: var(--t-36); letter-spacing: 0.06em; }
 .project-title .caps { color: var(--cyan); display: block; margin-bottom: 6px; }
 
 .project-body p { color: var(--slate); }
@@ -388,6 +389,93 @@ a { color: var(--cobalt); font-weight: 600; text-underline-offset: 4px; }
 .page-hero h1 { position: relative; font-size: var(--t-hero); line-height: 0.82; text-transform: uppercase; font-weight: 900; }
 .page-hero p { position: relative; color: var(--haze); font-size: var(--t-18); max-width: 44ch; margin-top: var(--s-3); }
 
+/* =========================================================
+   Deliverable 2: Yatzy and Skills pages
+   ========================================================= */
+
+/* ---------- Skip link (hidden until it gets keyboard focus) ---------- */
+.skip-link {
+  position: absolute;
+  left: var(--s-2);
+  top: -100px;
+  z-index: 30;
+  background: var(--cyan);
+  color: var(--midnight);
+  padding: var(--s-1) var(--s-2);
+}
+.skip-link:focus { top: var(--s-2); }
+
+/* ---------- Doc section ---------- */
+.doc-section { padding: var(--s-12) 0; }
+.doc-section.alt { background: var(--paper); }
+.doc-section h2 { font-size: var(--t-60); margin-bottom: var(--s-3); }
+.doc-section h3 { font-size: var(--t-24); margin: var(--s-6) 0 var(--s-1); }
+.doc-section p, .doc-section li, .doc-section dd, .doc-section td, .doc-section figcaption { color: var(--slate); }
+.doc-section p { max-width: 70ch; }
+.lead { font-size: var(--t-18); }
+
+.page-hero .btn { position: relative; margin-top: var(--s-3); }
+.project-body .btn { margin-top: var(--s-3); }
+
+/* ---------- Screenshots ---------- */
+.shots { display: grid; grid-template-columns: 3fr 1fr; gap: var(--s-4); align-items: start; margin-top: var(--s-6); }
+.shots figure { margin: 0; }
+.shots img { width: 100%; border: 1px solid var(--line); }
+.shots figcaption { font-size: var(--t-14); margin-top: var(--s-1); }
+
+/* ---------- Flow diagram ---------- */
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-8); list-style: none; margin: var(--s-4) 0; padding: 0; }
+.flow li { position: relative; background: var(--white); border: 2px solid var(--midnight); padding: var(--s-3); }
+.flow .caps { color: var(--cobalt); }
+.flow h3 { margin: 6px 0 var(--s-1); color: var(--midnight); }
+.flow p { margin: 0; font-size: var(--t-14); }
+/* Arrow in the gap before the 2nd and 3rd box */
+.flow li + li::before {
+  content: "\21C4";
+  position: absolute;
+  left: calc(-1 * var(--s-8));
+  top: 50%;
+  width: var(--s-8);
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: var(--t-36);
+  line-height: 1;
+  color: var(--cobalt);
+}
+
+/* ---------- Tech grid ---------- */
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--s-6) var(--s-4); margin: var(--s-6) 0 0; }
+.tech { border-top: 2px solid var(--midnight); padding-top: var(--s-2); }
+.tech dt { font-family: var(--font-display); font-weight: 800; font-size: var(--t-24); line-height: 1.05; text-transform: uppercase; letter-spacing: 0.02em; }
+.tech dd { margin: var(--s-1) 0 0; font-size: var(--t-14); }
+.tag { display: block; font-family: var(--font-body); color: var(--cobalt); margin-bottom: 6px; }
+
+/* ---------- Steps ---------- */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s-4); list-style: none; margin: var(--s-6) 0 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; border-top: 2px solid var(--midnight); padding-top: var(--s-2); font-size: var(--t-14); }
+.steps li::before { content: "0" counter(step); display: block; font-family: var(--font-display); font-weight: 900; font-size: var(--t-60); line-height: 1; color: var(--cobalt); }
+.steps strong { display: block; color: var(--midnight); font-size: var(--t-16); margin: var(--s-1) 0 4px; }
+
+/* ---------- Data table ---------- */
+.table-wrap { overflow-x: auto; }   /* the table scrolls on a phone, not the page */
+.data-table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: var(--t-14); }
+.data-table th, .data-table td { text-align: left; vertical-align: top; padding: 12px var(--s-2) 12px 0; border-bottom: 1px solid var(--line); }
+.data-table thead th { font-size: var(--t-12); letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 2px solid var(--midnight); }
+
+/* ---------- Code ---------- */
+code { font-family: var(--font-code); font-size: 0.9em; }
+.code {
+  max-width: 760px;
+  margin: 0;
+  padding: var(--s-3);
+  overflow-x: auto;
+  background: var(--midnight);
+  color: var(--white);
+  border-left: 4px solid var(--cyan);
+  font-size: var(--t-14);
+  line-height: 1.6;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1279px) {
   .hero-vertical { display: none; }  /* would collide with the name once the container hits the edge */
@@ -407,13 +495,18 @@ a { color: var(--cobalt); font-weight: 600; text-underline-offset: 4px; }
   .project.flip .project-title { right: auto; left: 8%; }
   .jobs { grid-template-columns: 1fr; gap: var(--s-6); }
   .skills { grid-template-columns: 1fr 1fr; }
+  .nav-list { gap: var(--s-1) var(--s-3); flex-wrap: wrap; justify-content: flex-end; }
+  .page-hero .hero-plane { inset: 0 0 0 78%; }   /* keeps the plane off the intro text */
+  .shots, .flow { grid-template-columns: 1fr; }
+  /* arrow moves above the box and points up and down */
+  .flow li + li::before { content: "\21C5"; left: 0; top: calc(-1 * var(--s-8)); width: 100%; line-height: var(--s-8); transform: none; }
 }
 
 @media (max-width: 640px) {
-  :root { --t-96: 3.5rem; --t-36: 1.75rem; --slant: 12vw; }
+  :root { --t-96: 3.5rem; --t-60: 3rem; --t-36: 1.75rem; --slant: 12vw; }
   .container { padding: 0 var(--s-3); }
   .site-header .container { flex-direction: column; align-items: flex-start; padding-top: var(--s-3); gap: var(--s-2); }
-  .nav-list { gap: var(--s-3); flex-wrap: wrap; }
+  .nav-list { gap: var(--s-1) var(--s-3); justify-content: flex-start; }
   .nav-list .nav-cta { padding: 4px 10px; }
   .site-header { position: relative; background: var(--midnight); }
   .hero { padding-top: var(--s-4); }
@@ -423,4 +516,6 @@ a { color: var(--cobalt); font-weight: 600; text-underline-offset: 4px; }
   .skills { grid-template-columns: 1fr; }
   .photo-me { max-width: 300px; }
   .note-me { left: 0; }
+  .page-hero .hero-plane { display: none; }
+  .doc-section { padding: var(--s-8) 0; }
 }
