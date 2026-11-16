@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Haotian (Franky) Li, back-end developer and BTech student at Algonquin College.">
   <title>Franky — Haotian Li</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <header class="site-header">
     <div class="container">
@@ -16,14 +19,15 @@
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="projects.html">Work</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="yatzy.html">Yatzy</a></li>
+          <li><a href="skills.html">Skills</a></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="hero-plane" aria-hidden="true"></div>
       <figure class="hero-franky">
@@ -63,13 +67,14 @@
             </div>
             <div>
               <h3>Stack</h3>
-              <ul><li>Laravel, Next.js, JavaFX</li><li>PostgreSQL, MySQL</li><li>Supabase, Vercel</li></ul>
+              <ul><li>Laravel, Next.js, JavaFX</li><li>Node.js, Express</li><li>PostgreSQL, MySQL</li><li>Supabase, Vercel</li></ul>
             </div>
             <div>
               <h3>Ops &amp; design</h3>
               <ul><li>Git, GitHub Actions</li><li>Linux, SSH, Bash</li><li>Photoshop, Illustrator</li></ul>
             </div>
           </div>
+          <p><a href="skills.html">What I learned in CST3106</a></p>
         </div>
       </div>
     </section>
@@ -83,6 +88,19 @@
 
         <article class="project">
           <figure class="project-media">
+            <img src="images/project-yatzy.jpg" alt="Yatzy game in round 7: five dice with two kept, three buttons and the top of the scorecard">
+            <div class="project-title"><span class="caps">CST3106 / 2026</span><h3>Yatzy</h3></div>
+          </figure>
+          <div class="project-body">
+            <p>A single-player Yatzy dice game. The first version ran completely in the browser.</p>
+            <p>For the second version I moved the dice, the rules and the game state to a Node.js and Express server. The browser only sends clicks and draws what comes back.</p>
+            <ul class="stack"><li>JavaScript</li><li>Node.js</li><li>Express</li><li>REST API</li></ul>
+            <a href="yatzy.html" class="btn btn-cobalt">How I built it</a>
+          </div>
+        </article>
+
+        <article class="project flip">
+          <figure class="project-media">
             <img src="images/project-weather.jpg" alt="Mock-up of the Weather Station API code, JSON response and deploy output"><span class="mock-tag">Mock-up</span>
             <div class="project-title"><span class="caps">Freelance / 2026</span><h3>Weather Station API</h3></div>
           </figure>
@@ -90,18 +108,6 @@
             <p>A Laravel REST API that serves weather data to the station's front end, backed by a PostgreSQL schema I designed.</p>
             <p>Pushing to main runs the tests and deploys to the Linux server over SSH. It was a solo contract, so I did the requirements, build and deployment myself.</p>
             <ul class="stack"><li>Laravel</li><li>PostgreSQL</li><li>GitHub Actions</li><li>Linux</li></ul>
-          </div>
-        </article>
-
-        <article class="project flip">
-          <figure class="project-media">
-            <img src="images/project-chocolate.jpg" alt="Mock-up of the planned Chocolate Shipping admin and shop screens"><span class="mock-tag">Mock-up</span>
-            <div class="project-title"><span class="caps">Personal / In progress</span><h3>Chocolate Shipping</h3></div>
-          </figure>
-          <div class="project-body">
-            <p>An ordering app for a chocolate shipping business. Customers order and pay online, and the owner exports orders to hand off to the carrier.</p>
-            <p class="status">Still in the planning stage. The image shows the screens I&rsquo;m aiming for.</p>
-            <ul class="stack"><li>Next.js</li><li>Supabase</li><li>Stripe</li></ul>
           </div>
         </article>
 
