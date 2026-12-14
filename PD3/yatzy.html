@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How I built a Yatzy dice game twice: in the browser, then on a Node.js and Express server.">
+  <title>Yatzy — Franky</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header solid">
+    <div class="container">
+      <a href="index.html" class="wordmark">Franky</a>
+      <nav aria-label="Main">
+        <ul class="nav-list caps">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="projects.html">Work</a></li>
+          <li><a href="yatzy.html" aria-current="page">Yatzy</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="hero-plane" aria-hidden="true"></div>
+      <div class="container">
+        <h1>Yatzy</h1>
+        <p>A single-player dice game I built twice for CST3106: first in the browser, then on a Node.js and Express server.</p>
+        <a href="https://github.com/HaotianLIi/yatzy" class="btn btn-cobalt">Code on GitHub</a>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>Overview</h2>
+        <p class="lead">You roll five dice up to three times a turn, keep the ones you want, then score them in one of 15 boxes. After 15 rounds the game adds up the total. It follows the Scandinavian Yatzy rules, with a 50-point bonus when the upper section reaches 63.</p>
+
+        <div class="shots">
+          <figure>
+            <img src="images/yatzy-desktop.jpg" alt="Yatzy on a laptop: round 7, second roll, two dice kept, preview scores in the empty boxes and a total of 50">
+            <figcaption>Laptop. Kept dice turn grey, used boxes are bold, and empty boxes show what the current dice would score.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/yatzy-mobile.jpg" alt="The same game on a phone, with all five dice in one row above the scorecard">
+            <figcaption>Phone, 375px wide. The dice shrink so all five stay in one row.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>Two versions</h2>
+        <p class="lead">Assignment 1 was the whole game in HTML, CSS and JavaScript. Assignment 2 kept the same page but moved the game to a server.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Part</th><th scope="col">Assignment 1</th><th scope="col">Assignment 2</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Runs on</th><td>The browser only. Open <code>index.html</code>.</td><td>A Node.js and Express server, plus the browser</td></tr>
+              <tr><th scope="row">Dice</th><td>Rolled in the browser by a <code>Dice</code> class</td><td>Rolled on the server by <code>Game.roll()</code></td></tr>
+              <tr><th scope="row">Rules and scoring</th><td><code>YatzyEngine</code> class in the browser</td><td>The same <code>YatzyEngine</code> class, on the server</td></tr>
+              <tr><th scope="row">Game state</th><td>Variables in <code>app.js</code></td><td>One <code>Game</code> object on the server</td></tr>
+              <tr><th scope="row">Moves that break the rules</th><td>Checked in the click handlers</td><td>Checked by the server and sent back as a 400 error</td></tr>
+              <tr><th scope="row">Page script</th><td>Changes the state and redraws the page</td><td>Sends fetch requests and draws the JSON that comes back</td></tr>
+              <tr><th scope="row">Reloading the page</th><td>Starts over</td><td>Continues the same game</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>How it works</h2>
+        <p class="lead">The second version follows MVC. The model is on the server, the view is the HTML and CSS, and the controller is the page script between them.</p>
+
+        <!-- the arrows between the boxes are drawn in styles.css -->
+        <ol class="flow">
+          <li>
+            <span class="caps">View</span>
+            <h3>index.html + CSS</h3>
+            <p>The dice, the three buttons and the scorecard table.</p>
+          </li>
+          <li>
+            <span class="caps">Controller</span>
+            <h3>public/app.js</h3>
+            <p>Listens for clicks, sends one fetch request per action and draws the state it gets back.</p>
+          </li>
+          <li>
+            <span class="caps">Model</span>
+            <h3>server.js + game.js</h3>
+            <p>Express routes call the <code>Game</code> class, which rolls the dice, checks the move and scores it.</p>
+          </li>
+        </ol>
+
+        <h3>The API</h3>
+        <p>Every successful response is the full game state as JSON. A move that breaks the rules gets a 400 with the reason.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">URL</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">GET</th><td><code>/game</code></td><td>Returns the current state (used when the page loads)</td></tr>
+              <tr><th scope="row">POST</th><td><code>/game</code></td><td>Starts a new game</td></tr>
+              <tr><th scope="row">POST</th><td><code>/game/roll</code></td><td>Rolls the dice that are not kept</td></tr>
+              <tr><th scope="row">PUT</th><td><code>/game/dice/:index</code></td><td>Keeps or releases one die</td></tr>
+              <tr><th scope="row">PUT</th><td><code>/game/scores/:category</code></td><td>Scores the dice in a box and starts the next turn</td></tr>
+              <tr><th scope="row">DELETE</th><td><code>/game</code></td><td>Ends the game</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>One function for every request</h3>
+        <p>Rolling, keeping a die, scoring, ending and starting a game all go through this function in <code>app.js</code>.</p>
+        <!-- <pre> shows every space, so the code starts at the left edge -->
+        <pre class="code"><code>async function request(method, url) {
+  try {
+    const response = await fetch(url, { method });
+    const data = await response.json();
+    if (!response.ok) {
+      message.textContent = data.error;
+      return;
+    }
+    state = data;
+    update();
+  } catch (err) {
+    message.textContent = "Can't reach server";
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>Key technologies</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt>HTML and CSS</dt>
+            <dd>The scorecard is a table. Each row has a <code>data-category</code> attribute that matches the name in the engine. Flexbox lays out the dice, and media queries at 900px and 600px handle small screens.</dd>
+          </div>
+          <div class="tech">
+            <dt>JavaScript classes</dt>
+            <dd><code>Dice</code>, <code>YatzyEngine</code> and <code>Game</code> are classes. Scoring uses array methods like <code>filter</code>, <code>reduce</code> and <code>sort</code>.</dd>
+          </div>
+          <div class="tech">
+            <dt>HTML DOM</dt>
+            <dd>Plain DOM methods redraw the dice and scorecard after every action: <code>createElement</code>, <code>classList.toggle</code> and <code>addEventListener</code>.</dd>
+          </div>
+          <div class="tech">
+            <dt>Fetch API and async/await</dt>
+            <dd>The page awaits each response, then either redraws or shows the server's error message.</dd>
+          </div>
+          <div class="tech">
+            <dt>JSON</dt>
+            <dd>Client and server exchange one JSON object that holds the whole game state.</dd>
+          </div>
+          <div class="tech">
+            <dt>Node.js and npm</dt>
+            <dd>The server runs on Node.js. npm installs Express from <code>package.json</code>, and files share code with <code>require</code> and <code>module.exports</code>.</dd>
+          </div>
+          <div class="tech">
+            <dt>Express</dt>
+            <dd>Serves the page with <code>express.static</code>, defines the routes, and turns errors into responses in one middleware.</dd>
+          </div>
+          <div class="tech">
+            <dt>REST API</dt>
+            <dd>Games, dice and scores are URLs. GET reads, POST creates or rolls, PUT changes a die or a box, DELETE ends the game.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>Highlights and challenges</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt>Zero is a real score</dt>
+            <dd>Dice that don't fit a box still score 0, so 0 can't mean "empty". The score table uses <code>null</code> for a box that hasn't been used.</dd>
+          </div>
+          <div class="tech">
+            <dt>Rule edge cases</dt>
+            <dd>Four of a kind must not count as two pairs, and five of a kind must not count as a full house.</dd>
+          </div>
+          <div class="tech">
+            <dt>Logic away from the page</dt>
+            <dd>The engine never used <code>document</code>, so moving it to the server took one extra line.</dd>
+          </div>
+          <div class="tech">
+            <dt>Errors in one place</dt>
+            <dd><code>Game</code> throws an error when a move isn't allowed. One Express middleware turns it into a 400, so no route needs try/catch.</dd>
+          </div>
+          <div class="tech">
+            <dt>Reload keeps the game</dt>
+            <dd>The game lives on the server, so when the page loads it sends <code>GET /game</code> and carries on where it left off.</dd>
+          </div>
+          <div class="tech">
+            <dt>Responsive dice</dt>
+            <dd>Under 600px the dice are scaled to half size so all five fit in one row on a phone.</dd>
+          </div>
+          <div class="tech">
+            <dt>Testing</dt>
+            <dd><code>test.sh</code> sends a full turn and every invalid move with curl. The game was also played in the browser, including a reload in the middle of a turn.</dd>
+          </div>
+          <div class="tech">
+            <dt>What's missing</dt>
+            <dd>The server keeps one game in memory, so everyone who opens the page plays the same game, and it is lost when the server restarts.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="contact-line">Email is the best way to reach me.</p>
+        <a class="contact-email" href="mailto:frankyhaotian@gmail.com">frankyhaotian@gmail.com</a>
+        <ul class="socials caps">
+          <li><a href="https://github.com/HaotianLIi">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/haotian-li">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="index.html" class="wordmark">Franky</a>
+      <p>&copy; 2026 Haotian Li</p>
+    </div>
+  </footer>
+
+</body>
+</html>
