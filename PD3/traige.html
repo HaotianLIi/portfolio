@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How our team built a hospital triage waitlist with Node.js, Express and PostgreSQL, and which parts I built.">
+  <title>Hospital Triage — Franky</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header solid">
+    <div class="container">
+      <a href="index.html" class="wordmark">Franky</a>
+      <nav aria-label="Main">
+        <ul class="nav-list caps">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="projects.html">Work</a></li>
+          <li><a href="yatzy.html">Yatzy</a></li>
+          <li><a href="triage.html" aria-current="page">Triage</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="hero-plane" aria-hidden="true"></div>
+      <div class="container">
+        <h1>Hospital Triage</h1>
+        <p>An emergency room waitlist our team of three built for CST3106 Assignment 3. Staff run the queue, and patients see their wait on their phone.</p>
+        <a href="https://github.com/HaotianLIi/emergency-waitlist" class="btn btn-cobalt">Code on GitHub</a>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>Overview</h2>
+        <p class="lead">Patients are seen in order of urgency, not arrival. Staff give each patient a CTAS level from 1 (resuscitation) to 5 (non-urgent), and the app keeps the waiting room in that order. Each patient gets a visit id, which they use to check their place in the queue.</p>
+
+        <div class="shots">
+          <figure>
+            <img src="images/triage-desktop.png" alt="Staff dashboard: patients per CTAS level, four rooms, and the waiting room table with each patient's level, pain and injuries">
+            <figcaption>Staff dashboard. Patients who have waited longer than their level's target are marked "Over target".</figcaption>
+          </figure>
+          <figure>
+            <img src="images/triage-mobile.png" alt="Patient wait page on a phone: about 30 minutes, number 3 in the queue">
+            <figcaption>Patient wait page on a phone. It checks for a new place every 15 seconds.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>How it is used</h2>
+
+        <ol class="steps">
+          <li><strong>Staff sign in</strong>With their email and password on the first page.</li>
+          <li><strong>Add a patient visit</strong>Look the patient up by health card, or add them as a new visitor. Set the CTAS level, pain and injuries. The app shows a visit id.</li>
+          <li><strong>Patient checks in</strong>On their phone, with the visit id and their first and last name.</li>
+          <li><strong>Patient waits</strong>The wait page shows their place and an estimate of 15 minutes for each patient ahead.</li>
+          <li><strong>Staff manage the queue</strong>Change a level, move a patient up or down, or click "See now" to put them in one of four rooms.</li>
+          <li><strong>Visit closes</strong>"Treated" with notes, or "Left" if the patient left without being seen.</li>
+        </ol>
+
+        <div class="shots">
+          <figure>
+            <img src="images/triage-add-visit.png" alt="Add patient visit dialog: a patient found by health card, with the CTAS level, pain level and injury checkboxes">
+            <figcaption>Adding a visit for a returning patient found by health card.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/triage-being-seen.png" alt="Patient wait page on a phone saying You're being seen">
+            <figcaption>After staff click "See now", the patient's page changes on its own.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>My part</h2>
+        <p class="lead">This was a team project with Manzar Shahaan and Jamal Stlewis. We split the work into Jira cards, gave each card its own branch and merged every change through a pull request. These are the cards I did.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Card</th><th scope="col">What I built</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" class="nowrap">ERW-239</th><td>Project setup: <code>.gitignore</code>, <code>.env.example</code> and the Prettier config</td></tr>
+              <tr><th scope="row" class="nowrap">ERW-237</th><td>The database design from my Lab 11, moved from MySQL to PostgreSQL: <code>schema.sql</code>, <code>db.md</code> and the ERD</td></tr>
+              <tr><th scope="row" class="nowrap">ERW-240</th><td>Connected Express to PostgreSQL with the <code>pg</code> pool, and the first endpoint</td></tr>
+              <tr><th scope="row" class="nowrap">ERW-273</th><td>README setup guide: database, <code>.env</code> settings and common problems</td></tr>
+              <tr><th scope="row" class="nowrap">ERW-243</th><td>First version of the staff API: queue, add patient, change level, treated, left</td></tr>
+              <tr><th scope="row" class="nowrap">ERW-256</th><td>First staff page with the add patient form and the live queue. The team later merged it into the dashboard.</td></tr>
+              <tr><th scope="row" class="nowrap">ERW-250</th><td>Staff sign-in, with passwords checked against bcrypt hashes</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>My teammates built the patient check-in and wait pages, the dashboard design, the rooms and the manual queue order.</p>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>How it works</h2>
+        <p class="lead">Like Yatzy, the browser only sends requests and draws the answers. The difference is the third layer: the data is saved in a database, so it survives a server restart and every staff member sees the same queue.</p>
+
+        <ol class="flow">
+          <li>
+            <span class="caps">Browser</span>
+            <h3>HTML, CSS, JS</h3>
+            <p>Four pages: staff sign-in, dashboard, patient check-in and wait. Each script uses fetch.</p>
+          </li>
+          <li>
+            <span class="caps">Server</span>
+            <h3>Node.js + Express</h3>
+            <p>Two routers, <code>/api/admin</code> for staff and <code>/api/patient</code> for patients. They check every request.</p>
+          </li>
+          <li>
+            <span class="caps">Database</span>
+            <h3>PostgreSQL</h3>
+            <p>Patients, visits, staff, CTAS levels and injuries, in six tables.</p>
+          </li>
+        </ol>
+
+        <h3>The API</h3>
+        <p>Every response is JSON. A bad request gets a 400, a wrong password or name a 401, a visit that doesn't exist a 404, and a clash such as a full set of rooms a 409.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">URL</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">POST</th><td><code>/api/admin/signin</code></td><td>Checks a staff email and password</td></tr>
+              <tr><th scope="row">GET</th><td><code>/api/admin/queue</code></td><td>Waiting patients in queue order</td></tr>
+              <tr><th scope="row">GET</th><td><code>/api/admin/visits/in-progress</code></td><td>Patients in the four rooms</td></tr>
+              <tr><th scope="row">GET</th><td><code>/api/admin/patients/lookup?q=</code></td><td>Finds a patient by health card or id number</td></tr>
+              <tr><th scope="row">GET</th><td><code>/api/admin/injury-types</code></td><td>The injury checkboxes</td></tr>
+              <tr><th scope="row">POST</th><td><code>/api/admin/visits</code></td><td>Starts a visit and returns the visit id</td></tr>
+              <tr><th scope="row">PATCH</th><td><code>/api/admin/visits/:id/level</code></td><td>Changes the CTAS level</td></tr>
+              <tr><th scope="row">PATCH</th><td><code>/api/admin/visits/:id/move</code></td><td>Moves a patient one place up or down</td></tr>
+              <tr><th scope="row">PATCH</th><td><code>/api/admin/visits/:id/see-now</code></td><td>Puts the patient in the first free room</td></tr>
+              <tr><th scope="row">PATCH</th><td><code>/api/admin/visits/:id/treated</code></td><td>Closes the visit with treatment notes</td></tr>
+              <tr><th scope="row">PATCH</th><td><code>/api/admin/visits/:id/left</code></td><td>Closes the visit as left without being seen</td></tr>
+              <tr><th scope="row">POST</th><td><code>/api/patient/signin</code></td><td>Checks a visit id against the patient's name</td></tr>
+              <tr><th scope="row">GET</th><td><code>/api/patient/wait/:visitId</code></td><td>Place in the queue and estimated wait</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The database</h3>
+        <p>A person is stored once. Every trip to the emergency room is a new visit, so the visits table is the patient's history.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Table</th><th scope="col">One row is</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>patients</code></th><td>One person: name, date of birth, health card or id number, allergies</td></tr>
+              <tr><th scope="row"><code>visits</code></th><td>One trip to the emergency room: CTAS level, pain, status, room, queue position, times, notes</td></tr>
+              <tr><th scope="row"><code>priorities</code></th><td>One CTAS level and its target time, from 0 to 120 minutes</td></tr>
+              <tr><th scope="row"><code>staff</code></th><td>One staff member, with a hashed password</td></tr>
+              <tr><th scope="row"><code>injury_types</code></th><td>One injury checkbox, such as Chest or Bleeding</td></tr>
+              <tr><th scope="row"><code>visit_injuries</code></th><td>One injury chosen on one visit (many-to-many)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>My staff sign-in route</h3>
+        <p>The password is never stored. The database keeps a bcrypt hash, and <code>bcrypt.compare</code> checks the typed password against it. The <code>$1</code> keeps the email out of the SQL text, which stops SQL injection.</p>
+        <!-- <pre> shows every space, so the code starts at the left edge -->
+        <pre class="code"><code>router.post("/signin", async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ error: "Enter your email and password" });
+  }
+
+  try {
+    const result = await pool.query(
+      "SELECT staff_id, full_name, password_hash FROM staff WHERE LOWER (email) = $1",
+      [email.trim().toLowerCase()],
+    );
+    const staff = result.rows[0];
+    if (!staff || !(await bcrypt.compare(password, staff.password_hash))) {
+      return res.status(401).json({ error: "Email or password is incorrect." });
+    }
+    res.json({ staffId: staff.staff_id, name: staff.full_name });
+  } catch (err) {
+    console.error("Database error:", err.message);
+    res.status(500).json({ error: "Server error" });
+  }
+});</code></pre>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>Key technologies</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt>PostgreSQL and SQL</dt>
+            <dd>Tables with primary and foreign keys and CHECK rules. The queue is one query that joins visits, patients, levels and injuries.</dd>
+          </div>
+          <div class="tech">
+            <dt>pg and parameters</dt>
+            <dd>The <code>pg</code> package keeps a pool of connections. Every value goes in as <code>$1</code>, <code>$2</code>, never pasted into the SQL.</dd>
+          </div>
+          <div class="tech">
+            <dt>Transactions</dt>
+            <dd>Adding a visit writes the patient, the visit and the injuries between <code>BEGIN</code> and <code>COMMIT</code>. If one fails, none is saved.</dd>
+          </div>
+          <div class="tech">
+            <dt>Express routers</dt>
+            <dd>Staff and patient routes live in separate files under <code>routes/</code>, mounted at <code>/api/admin</code> and <code>/api/patient</code>.</dd>
+          </div>
+          <div class="tech">
+            <dt>bcrypt</dt>
+            <dd>Staff passwords are stored as hashes. Even someone who reads the database can't see the passwords.</dd>
+          </div>
+          <div class="tech">
+            <dt>Environment settings</dt>
+            <dd><code>dotenv</code> reads the database password from <code>.env</code>, which is in <code>.gitignore</code>. Only <code>.env.example</code> is on GitHub.</dd>
+          </div>
+          <div class="tech">
+            <dt>Fetch and refresh</dt>
+            <dd>The dashboard reloads the queue every 30 seconds and the wait page every 15, so both stay current without a reload.</dd>
+          </div>
+          <div class="tech">
+            <dt>Accessibility</dt>
+            <dd>A skip link, <code>role="alert"</code> on error messages, <code>role="status"</code> for updates and <code>&lt;dialog&gt;</code> for confirmations.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>Highlights and challenges</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt>Working as a team</dt>
+            <dd>21 pull requests in two weeks. Small branches kept merge conflicts rare, and the ones we had were fixed before merging.</dd>
+          </div>
+          <div class="tech">
+            <dt>MySQL to PostgreSQL</dt>
+            <dd>The design started in MySQL in Lab 11. Moving it meant <code>SERIAL</code> instead of <code>AUTO_INCREMENT</code> and new date functions for the wait times.</dd>
+          </div>
+          <div class="tech">
+            <dt>Two staff, one room</dt>
+            <dd>Two staff could click "See now" at the same time. A lock in the transaction and a unique index make sure a room only ever gets one patient.</dd>
+          </div>
+          <div class="tech">
+            <dt>Patient history</dt>
+            <dd>A returning patient is found by health card, so their earlier visits stay together instead of creating a new person each time.</dd>
+          </div>
+          <div class="tech">
+            <dt>Names typed differently</dt>
+            <dd>Patient check-in ignores capitals, extra spaces and accents, so "lópez" still matches "Lopez".</dd>
+          </div>
+          <div class="tech">
+            <dt>Demo data that stays fresh</dt>
+            <dd>The sample visits are timed from <code>NOW()</code>, so the queue looks the same every time <code>schema.sql</code> is run.</dd>
+          </div>
+          <div class="tech">
+            <dt>What's missing</dt>
+            <dd>Sign-in doesn't lock the dashboard: someone who types its address still gets in. Locking it would need sessions. The wait is an estimate, 15 minutes per patient ahead.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="contact-line">Email is the best way to reach me.</p>
+        <a class="contact-email" href="mailto:frankyhaotian@gmail.com">frankyhaotian@gmail.com</a>
+        <ul class="socials caps">
+          <li><a href="https://github.com/HaotianLIi">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/haotian-li">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="index.html" class="wordmark">Franky</a>
+      <p>&copy; 2026 Haotian Li</p>
+    </div>
+  </footer>
+
+</body>
+</html>
