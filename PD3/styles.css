@@ -1,6 +1,6 @@
 /* =========================================================
-   Franky — Haotian Li portfolio design system (v4)
-   CST3106 Project Deliverable 2
+   Franky — Haotian Li portfolio design system (v5)
+   CST3106 Project Deliverable 3
    Dark full-bleed hero, light geometric sections
    ========================================================= */
 
@@ -461,6 +461,8 @@ a { color: var(--cobalt); font-weight: 600; text-underline-offset: 4px; }
 .data-table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: var(--t-14); }
 .data-table th, .data-table td { text-align: left; vertical-align: top; padding: 12px var(--s-2) 12px 0; border-bottom: 1px solid var(--line); }
 .data-table thead th { font-size: var(--t-12); letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 2px solid var(--midnight); }
+.table-wrap + p { margin-top: var(--s-3); }
+.nowrap { white-space: nowrap; }
 
 /* ---------- Code ---------- */
 code { font-family: var(--font-code); font-size: 0.9em; }
