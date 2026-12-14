@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="What Haotian (Franky) Li learned in CST3106 Internet Architecture and Web Development, beyond the Yatzy game.">
+  <meta name="description" content="What Haotian (Franky) Li learned in CST3106 Internet Architecture and Web Development, beyond the Yatzy game and the hospital triage app.">
   <title>Skills — Franky</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,6 +20,7 @@
           <li><a href="index.html#about">About</a></li>
           <li><a href="projects.html">Work</a></li>
           <li><a href="yatzy.html">Yatzy</a></li>
+          <li><a href="triage.html">Triage</a></li>
           <li><a href="skills.html" aria-current="page">Skills</a></li>
           <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
         </ul>
@@ -32,7 +33,7 @@
       <div class="hero-plane" aria-hidden="true"></div>
       <div class="container">
         <h1>Skills</h1>
-        <p>What I learned in CST3106 Internet Architecture and Web Development, including the parts that didn't go into the Yatzy game.</p>
+        <p>What I learned in CST3106 Internet Architecture and Web Development, including the parts that didn't go into Yatzy or the triage app.</p>
       </div>
     </section>
 
@@ -47,7 +48,9 @@
           <li><strong>JavaScript and the DOM</strong>Yatzy assignment 1: a full game in the browser.</li>
           <li><strong>Node.js and Express</strong>A lab that moved just the dice roll to a server.</li>
           <li><strong>REST API</strong>Yatzy assignment 2: the whole game on the server.</li>
-          <li><strong>Documentation</strong>This update: the <a href="yatzy.html">Yatzy write-up</a> and this page.</li>
+          <li><strong>Databases</strong>A design system, an ERD and a PostgreSQL database for a hospital triage app.</li>
+          <li><strong>Team project</strong>Assignment 3: the <a href="triage.html">triage app</a>, built by three people with Jira, branches and pull requests.</li>
+          <li><strong>Documentation</strong>The <a href="yatzy.html">Yatzy</a> and <a href="triage.html">Triage</a> write-ups and this page.</li>
         </ol>
       </div>
     </section>
@@ -88,7 +91,7 @@
     <section class="doc-section">
       <div class="container">
         <h2>Frameworks and libraries</h2>
-        <p class="lead">I didn't use these in Yatzy or on this site, because both are small. Knowing what they do tells me when to reach for them.</p>
+        <p class="lead">I didn't use these in my course projects or on this site, because they are small. Knowing what they do tells me when to reach for them.</p>
 
         <dl class="tech-grid">
           <div class="tech">
@@ -106,6 +109,14 @@
           <div class="tech">
             <dt><span class="caps tag">From class</span>jQuery</dt>
             <dd>Shorter code for selectors, events, effects and AJAX. Yatzy uses the built-in DOM methods and fetch instead.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>React</dt>
+            <dd>A page built from components. Each one redraws itself when its data changes, instead of updating the DOM by hand.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>TypeScript</dt>
+            <dd>JavaScript with types, checked before the code runs, so a wrong property name is caught early.</dd>
           </div>
         </dl>
       </div>
@@ -126,19 +137,81 @@
           </div>
           <div class="tech">
             <dt><span class="caps tag">Used in Yatzy</span>HTTP</dt>
-            <dd>A request has a method and a URL. A response has a status code and a body. My Yatzy API answers 200, 201 and 400.</dd>
+            <dd>A request has a method and a URL. A response has a status code and a body. Yatzy answers 200, 201 and 400, and the triage API adds 401, 404 and 409.</dd>
           </div>
           <div class="tech">
             <dt><span class="caps tag">Used in Yatzy</span>REST</dt>
             <dd>Endpoints are named after resources, and the HTTP method and status code say what happened.</dd>
           </div>
           <div class="tech">
-            <dt><span class="caps tag">Used in Yatzy</span>Front end and back end</dt>
-            <dd>The browser asks and the server answers. Only the server knows the real game state.</dd>
+            <dt><span class="caps tag">Used in Yatzy and Triage</span>Front end and back end</dt>
+            <dd>The browser asks and the server answers. Only the server knows the real state.</dd>
           </div>
           <div class="tech">
             <dt><span class="caps tag">From class</span>AJAX and Postman</dt>
             <dd>Updating part of a page without reloading it, and testing an API by sending requests without a page at all.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container">
+        <h2>Data and the back end</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt><span class="caps tag">Used in Triage</span>Database design</dt>
+            <dd>Entities, attributes with types and keys, and relationships, drawn as an ERD before any table is created.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>SQL and MySQL</dt>
+            <dd><code>CREATE TABLE</code>, <code>SELECT</code> with <code>JOIN</code>, <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code>. The triage design started in MySQL.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Triage</span>PostgreSQL</dt>
+            <dd>The triage app's database, run from Node.js with the <code>pg</code> package and managed in pgAdmin.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>MongoDB and NoSQL</dt>
+            <dd>Data stored as JSON-like documents instead of tables and rows. Useful when records don't all have the same fields.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>ORM</dt>
+            <dd>Tables used as objects in code instead of writing SQL. The triage app writes its SQL by hand, with parameters.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Triage</span>Keeping secrets safe</dt>
+            <dd>Passwords stored as bcrypt hashes, and the database password kept in a <code>.env</code> file that never goes to GitHub.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="doc-section alt">
+      <div class="container">
+        <h2>Architecture and delivery</h2>
+
+        <dl class="tech-grid">
+          <div class="tech">
+            <dt><span class="caps tag">Used in Yatzy and Triage</span>Web APIs</dt>
+            <dd>REST and JSON over HTTP. The older web services use SOAP messages in XML, described by WSDL and listed in UDDI.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>SOA and microservices</dt>
+            <dd>A monolith is one program. SOA shares services through a central bus. Microservices are fully separate, each with its own data.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>Cloud</dt>
+            <dd>IaaS rents the servers, PaaS adds the operating system and database, and SaaS is the finished app in a browser.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>DevOps and CI/CD</dt>
+            <dd>Every merge is built and tested automatically. Continuous delivery keeps a manual step before production; continuous deployment doesn't.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">From class</span>CMS</dt>
+            <dd>WordPress, Joomla and Drupal let people run a website without writing code, using themes and plugins.</dd>
           </div>
         </dl>
       </div>
@@ -184,15 +257,19 @@
         <dl class="tech-grid">
           <div class="tech">
             <dt><span class="caps tag">Used everywhere</span>Git and GitHub</dt>
-            <dd>One repository per project, with work done on a branch and merged through a pull request.</dd>
+            <dd>One repository per project, with work done on a branch and merged through a pull request. In the team project, 21 pull requests in two weeks.</dd>
           </div>
           <div class="tech">
             <dt><span class="caps tag">Used everywhere</span>Markdown</dt>
             <dd>The design system and every README are Markdown, so they read well on GitHub.</dd>
           </div>
           <div class="tech">
-            <dt><span class="caps tag">Used in Yatzy</span>npm</dt>
-            <dd><code>package.json</code> lists the dependencies, so anyone can run the game with <code>npm install</code> and <code>npm start</code>.</dd>
+            <dt><span class="caps tag">Used in Yatzy and Triage</span>npm</dt>
+            <dd><code>package.json</code> lists the dependencies, so anyone can run the app with <code>npm install</code> and <code>npm start</code>.</dd>
+          </div>
+          <div class="tech">
+            <dt><span class="caps tag">Used in Triage</span>Jira</dt>
+            <dd>Each task is a card with an id. The id goes in the branch name and the commit message, so every change can be traced back to its card.</dd>
           </div>
           <div class="tech">
             <dt><span class="caps tag">Used everywhere</span>Browser dev tools</dt>
