@@ -1,21 +1,22 @@
-# Haotian Li – Portfolio, Project Deliverable 2
+# Haotian Li – Portfolio, Project Deliverable 3
 
 CST3106 Internet Architecture and Web Development
 Author: Haotian Li (040961243)
 
-My portfolio from Deliverable 1, updated with the Yatzy game from Assignment 1 and Assignment 2. Open `index.html` in a browser to view it.
+My portfolio from Deliverable 2, updated with the Hospital Triage app from Assignment 3. Open `index.html` in a browser to view it.
 
 ## Pages
 
 | File | What it is |
 |---|---|
-| `index.html` | Home. Yatzy is now the first project. |
-| `projects.html` | All projects, with Yatzy added. |
-| `yatzy.html` | New. How the Yatzy game works: both versions, MVC, the API, key technologies, challenges. |
-| `skills.html` | New. Other technologies and best practices from the course. |
+| `index.html` | Home. Hospital Triage is now the first project. |
+| `projects.html` | All projects, with Hospital Triage added. |
+| `triage.html` | New. How the triage app works: how it is used, my part in the team, the three layers, the API, the database, key technologies, challenges. |
+| `yatzy.html` | The Yatzy game, from Deliverable 2. |
+| `skills.html` | Updated with databases, React, TypeScript, architecture and delivery (lectures 10 to 13). |
 | `styles.css` | One stylesheet for all pages. |
 
-The Yatzy code is in my [yatzy repository](https://github.com/HaotianLIi/yatzy).
+The triage app's code is in the team's [emergency-waitlist repository](https://github.com/HaotianLIi/emergency-waitlist). The Yatzy code is in my [yatzy repository](https://github.com/HaotianLIi/yatzy).
 
 ## Design System
 
@@ -39,39 +40,34 @@ I checked the text colours with the WebAIM contrast checker. They all pass AA.
 - Headings: "Big Shoulders Display", Impact, sans-serif
 - Body text: "Manrope", "Segoe UI", Arial, sans-serif
 - Notes: "Caveat", cursive (only for the two handwritten notes)
-- Code: system monospace (new in Deliverable 2)
+- Code: system monospace
 
 ### Components
 
 From Deliverable 1: header, nav, hero, page hero, about, project row, experience, buttons, stack chips, contact, footer.
 
-## What changed in Deliverable 2
+From Deliverable 2: skip link, doc section, screenshots, flow, tech grid, steps, data table, code block.
 
-No colour or font from Deliverable 1 was changed. These were added for the two new pages, using the existing colours and sizes:
+## What changed in Deliverable 3
 
-| Added | Where | What it is |
-|---|---|---|
-| Code font | Yatzy, Skills | System monospace for code, file names and URLs |
-| Skip link | Every page | "Skip to content", shown when it gets keyboard focus |
-| Doc section | Yatzy, Skills | One topic, on White or Paper, with a 60px heading |
-| Screenshots | Yatzy | Laptop and phone screenshots side by side |
-| Flow | Yatzy | Three boxes joined by arrows, for the MVC diagram |
-| Tech grid | Yatzy, Skills | A term with a short explanation and an optional Cobalt tag |
-| Steps | Skills | Numbered list with big Cobalt numbers |
-| Data table | Yatzy | Table with a Midnight rule under the header |
-| Code block | Yatzy | Midnight block with a Cyan left edge |
+The Triage page is built only from the components above. No colour, font or component was changed. Two small rules were added to `styles.css`:
 
-The nav is now Home, About, Work, Yatzy, Skills, Contact. "Experience" was taken out to keep it on one line; the section is still on the Home page.
+| Added | What it does |
+|---|---|
+| `.table-wrap + p` | Space between a table and the paragraph under it |
+| `.nowrap` | Keeps a short label such as `ERW-239` on one line in a table |
+
+The nav is now Home, About, Work, Yatzy, Triage, Skills, Contact.
 
 ## Mock-ups
 
-Yatzy page (desktop)
+Triage page (desktop)
 
-![Yatzy page on desktop](mockups/yatzy-desktop.png)
+![Triage page on desktop](mockups/triage-desktop.png)
 
-Yatzy page (phone)
+Triage page (phone)
 
-<img src="mockups/yatzy-mobile.png" alt="Yatzy page on a phone" width="300">
+<img src="mockups/triage-mobile.png" alt="Triage page on a phone" width="300">
 
 Skills page
 
@@ -79,6 +75,7 @@ Skills page
 
 ## Credits
 
+- Hospital Triage app: team project with Manzar Shahaan and Jamal Stlewis
 - Franky image: One Piece © Eiichiro Oda / Shueisha, Toei Animation
 - Fonts: [Google Fonts](https://fonts.google.com/)
 - [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
